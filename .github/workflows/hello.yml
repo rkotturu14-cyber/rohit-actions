@@ -3,7 +3,6 @@ name: My First Workflow
 # Trigger: Run this whenever someone pushes code or clicks the manual button
 on:
   push:
-  workflow_dispatch:
 
 jobs:
   greet:
