@@ -1,21 +1,44 @@
-name: My First Workflow
+name: Manual Deployment Demo
 
-# Trigger: Run this whenever someone pushes code or clicks the manual button
 on:
-  push:
+  workflow_dispatch:
+    inputs:
+      # 1. Text box input
+      version_tag:
+        description: 'Version tag to deploy (e.g., v1.0.2)'
+        required: true
+        default: 'v1.0.0'
+        type: string
+
+      # 2. Dropdown menu
+      environment:
+        description: 'Target deployment environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - development
+          - staging
+          - production
+
+      # 3. Checkbox (True/False)
+      run_tests:
+        description: 'Run test suite before deploying?'
+        required: false
+        default: true
+        type: boolean
 
 jobs:
-  greet:
-    # Run on a free virtual Ubuntu Linux machine
+  deploy:
     runs-on: ubuntu-latest
-    
     steps:
-      - name: Print a welcome message
-        run: echo "Hello! My first GitHub Action is running!"
-        
-      - name: Check the server environment
+      - name: Display user selections
         run: |
-          echo "Hi Rohit Today's date is:"
-          date
-          echo "Files in this runner:"
-          ls -la
+          echo "Deploying version: ${{ inputs.version_tag }}"
+          echo "Target environment: ${{ inputs.environment }}"
+          echo "Run tests enabled: ${{ inputs.run_tests }}"
+
+      # Example: Only run this step if the checkbox was checked
+      - name: Run smoke tests
+        if: ${{ inputs.run_tests }}
+        run: echo "Running tests against ${{ inputs.environment }}..."
