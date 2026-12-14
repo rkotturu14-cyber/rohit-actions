@@ -15,7 +15,7 @@ jobs:
         
       - name: Check the server environment
         run: |
-          echo "Today's date is:"
+          echo "Hi Rohit Today's date is:"
           date
           echo "Files in this runner:"
           ls -la
